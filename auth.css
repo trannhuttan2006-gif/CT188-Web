@@ -1,0 +1,141 @@
+/* =========================================
+   BIẾN CƠ SỞ (Đồng bộ với trang chủ)
+========================================= */
+:root {
+    --primary-color: #53a716;
+    --primary-hover: #2f8f46;
+    --text-main: #1f2a24;
+    --text-gray: #4a5b50;
+    --bg-light: #f5f8f3;
+    --white: #ffffff;
+    --border-color: #d9e2d6;
+    --font-main: "Nunito", Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* =========================================
+   KHUNG ĐĂNG NHẬP / ĐĂNG KÝ
+========================================= */
+.auth-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--white);
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(83, 167, 22, 0.1);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-logo img {
+    height: 45px;
+    object-fit: contain;
+}
+
+.auth-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   FORM INPUT
+========================================= */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-gray);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(83, 167, 22, 0.15);
+}
+
+/* =========================================
+   NÚT BẤM & LINK CHUYỂN HƯỚNG
+========================================= */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.auth-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.auth-redirect {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-top: 16px;
+}
+
+.auth-redirect a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-redirect a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}

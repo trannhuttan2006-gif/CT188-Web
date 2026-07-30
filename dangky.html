@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - F5 Fruit Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <img src="/image/logo.png" alt="F5 Fruit Shop">
+            </div>
+            
+            <h2 class="auth-title">Đăng ký tài khoản</h2>
+            
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <label for="reg-username">Tên tài khoản</label>
+                    <input type="text" id="reg-username" placeholder="Nhập tên tài khoản" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="reg-password">Mật khẩu</label>
+                    <input type="password" id="reg-password" placeholder="Nhập mật khẩu" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-confirm-password">Nhập lại mật khẩu</label>
+                    <input type="password" id="reg-confirm-password" placeholder="Xác nhận lại mật khẩu" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">Đăng ký</button>
+                
+                <p class="auth-redirect">
+                    Đã có tài khoản? <a href="dangnhap.html">Đăng nhập</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

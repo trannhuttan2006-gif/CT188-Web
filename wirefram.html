@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ đồ Wireframe bằng Class</title>
+    <style>
+        /* CSS Dùng để vẽ sơ đồ khối */
+        :root {
+            --box-bg: rgba(255, 255, 255, 0.6);
+            --box-border: #4a5b50;
+            --label-bg: #53a716;
+            --label-color: #ffffff;
+        }
+
+        body {
+            background-color: #f5f8f3;
+            font-family: 'Consolas', monospace, sans-serif;
+            padding: 20px;
+            color: #1f2a24;
+            font-size: 14px;
+        }
+
+        /* Hộp sơ đồ */
+        .wf-box {
+            border: 2px solid var(--box-border);
+            padding: 12px;
+            margin: 8px 0;
+            background-color: var(--box-bg);
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .wf-dashed {
+            border-style: dashed;
+            border-color: #888;
+        }
+
+        /* Nhãn hiển thị tên Class */
+        .wf-label {
+            display: inline-block;
+            background-color: var(--label-bg);
+            color: var(--label-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .wf-label.sub {
+            background-color: #6c757d;
+        }
+
+        /* Layout Helpers */
+        .wf-flex { display: flex; gap: 15px; flex-wrap: wrap; }
+        .wf-flex-between { justify-content: space-between; align-items: center;}
+        .wf-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .wf-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        
+        /* Chuyên biệt cho 1 vài khối */
+        .wf-layout-main { display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+        .wf-center { text-align: center; display: flex; justify-content: center; align-items: center;}
+        .text-muted { color: #666; font-style: italic; font-size: 12px; }
+
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center; text-transform: uppercase; color: #53a716;">Bản vẽ cấu trúc DOM (Wireframe theo Class)</h2>
+    
+    <!-- HEADER -->
+    <div class="wf-box">
+        <span class="wf-label">.site-header</span>
+        
+        <div class="wf-box wf-dashed wf-flex wf-flex-between">
+            <span class="wf-label sub">.header-top</span>
+            <div class="wf-box">.hotline</div>
+            <div class="wf-box">.brand-text</div>
+            <div class="wf-box">.opening-hours</div>
+        </div>
+
+        <div class="wf-box wf-dashed wf-flex wf-flex-between">
+            <span class="wf-label sub">.header-main</span>
+            <div class="wf-box">.logo img</div>
+            <div class="wf-box wf-flex">
+                <span class="wf-label sub">.main-nav</span>
+                <span class="text-muted">[a] Trang chủ</span>
+                <div class="wf-box" style="margin:0; padding:4px;">
+                    <span class="wf-label sub">.nav-dropdown</span>
+                    <div class="text-muted">.nav-dropdown-toggle</div>
+                    <div class="text-muted">.nav-dropdown-menu</div>
+                </div>
+                <span class="text-muted">[a] Giới thiệu</span>
+            </div>
+            <div class="wf-box wf-flex">
+                <span class="wf-label sub">.header-actions</span>
+                <span class="text-muted">.search-input</span>
+                <span class="text-muted">.action-link</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="wf-box">
+        <span class="wf-label">.main-container</span>
+        <div class="wf-box wf-dashed">
+            <span class="wf-label sub">.page-content</span>
+
+            <!-- HOME BANNER -->
+            <div class="wf-box wf-flex-between wf-flex" style="min-height: 100px;">
+                <span class="wf-label">.home-banner</span>
+                <div class="wf-box">.prev-btn</div>
+                <div class="wf-box wf-dashed" style="flex: 1; text-align: center;">
+                    <span class="wf-label sub">.banner-track</span>
+                    <div class="text-muted">.banner-slide img</div>
+                </div>
+                <div class="wf-box">.next-btn</div>
+            </div>
+
+            <!-- FEATURE IMAGES -->
+            <div class="wf-box">
+                <span class="wf-label">.feature-images</span> <span class="text-muted">(Grid 4 cột)</span>
+                <div class="wf-grid-4">
+                    <div class="wf-box wf-dashed wf-center">.feature-item img</div>
+                    <div class="wf-box wf-dashed wf-center">.feature-item img</div>
+                    <div class="wf-box wf-dashed wf-center">.feature-item img</div>
+                    <div class="wf-box wf-dashed wf-center">.feature-item img</div>
+                </div>
+            </div>
+
+            <!-- POLICY BAR -->
+            <div class="wf-box">
+                <span class="wf-label">.policy-bar</span>
+                <div class="wf-box wf-dashed wf-flex">
+                    <span class="wf-label sub">.policy-track</span>
+                    <span class="text-muted">.policy-item</span>
+                    <span class="text-muted">.policy-item</span>
+                    <span class="text-muted">.policy-item</span>
+                </div>
+            </div>
+
+            <!-- FEATURED SECTION -->
+            <div class="wf-box">
+                <span class="wf-label">.featured-section</span>
+                <div class="wf-center" style="margin: 10px 0;"><span class="wf-label sub">.section-title</span></div>
+                
+                <div class="wf-box wf-dashed">
+                    <span class="wf-label sub">.product-slider-wrapper</span>
+                    <div class="wf-flex wf-flex-between">
+                        <div class="wf-box">.prev-slider-btn</div>
+                        <div class="wf-flex" style="flex: 1; overflow: hidden;">
+                            <div class="wf-box wf-dashed" style="flex: 1;">
+                                <span class="wf-label">.product-card</span>
+                                <div class="text-muted">.product-image-only</div>
+                                <div class="wf-box" style="margin-top: 10px;">
+                                    <span class="wf-label sub">.product-info</span>
+                                    <div class="text-muted">.product-name</div>
+                                    <div class="text-muted">.product-price</div>
+                                    <div class="text-muted">.add-to-cart-btn</div>
+                                </div>
+                            </div>
+                            <div class="wf-box wf-dashed wf-center" style="flex: 1;">.product-card (x8)</div>
+                        </div>
+                        <div class="wf-box">.next-slider-btn</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB BANNER -->
+            <div class="wf-box wf-center">
+                <span class="wf-label">.sub-banner img</span>
+            </div>
+
+            <!-- ALL PRODUCTS SECTION (Layout 2 cột) -->
+            <div class="wf-box">
+                <span class="wf-label">.all-products-section</span>
+                
+                <div class="wf-center" style="margin: 10px 0;">
+                    <span class="wf-label sub">.product-tabs</span>
+                    <span class="text-muted" style="margin-left: 10px;">.tab-btn (Tất cả, Sale, Nước ép...)</span>
+                </div>
+
+                <div class="wf-box wf-dashed wf-layout-main">
+                    <!-- Sidebar Trái -->
+                    <div class="wf-box">
+                        <span class="wf-label sub">.left-ads</span>
+                        <div class="wf-box wf-dashed wf-center" style="height: 150px;">.ad-banner-vertical</div>
+                        <div class="wf-box wf-dashed wf-center" style="height: 150px;">.ad-banner-vertical</div>
+                    </div>
+
+                    <!-- Lưới Phải -->
+                    <div class="wf-box">
+                        <span class="wf-label sub">.right-product-grid</span> <span class="text-muted">(Grid 4 cột)</span>
+                        <div class="wf-grid-4">
+                            <!-- Card tĩnh -->
+                            <div class="wf-box wf-dashed">
+                                <span class="wf-label">.product-card-static</span>
+                                <div class="text-muted">.product-image</div>
+                                <div class="text-muted">.product-name</div>
+                                <div class="text-muted">.product-price</div>
+                                <div class="text-muted">.add-to-cart-btn</div>
+                            </div>
+                            <div class="wf-box wf-dashed wf-center">.product-card-static</div>
+                            <div class="wf-box wf-dashed wf-center">.product-card-static</div>
+                            <div class="wf-box wf-dashed wf-center">...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="wf-box">
+        <span class="wf-label">.site-footer</span>
+        
+        <div class="wf-box wf-dashed">
+            <span class="wf-label sub">.footer-top</span> <span class="text-muted">(Grid 3 cột)</span>
+            <div class="wf-grid-3">
+                <div class="wf-box">
+                    <span class="wf-label sub">.footer-column</span>
+                    <div class="text-muted">[h3] Giới thiệu</div>
+                    <div class="text-muted">[p]</div>
+                    <div class="text-muted">.footer-info</div>
+                </div>
+                <div class="wf-box">
+                    <span class="wf-label sub">.footer-column</span>
+                    <div class="text-muted">[h3] Liên kết</div>
+                    <div class="text-muted">.footer-links</div>
+                    <div class="text-muted"> > .footer-dropdown</div>
+                </div>
+                <div class="wf-box">
+                    <span class="wf-label sub">.footer-column</span>
+                    <div class="text-muted">[h3] CSKH</div>
+                    <div class="text-muted">.footer-info</div>
+                    <div class="wf-box" style="margin-top:10px;">
+                        <span class="wf-label sub">.social-block</span>
+                        <div class="text-muted">.social-icons > [a]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wf-box wf-dashed wf-flex wf-flex-between">
+            <span class="wf-label sub">.footer-bottom</span>
+            <div class="text-muted">img (Logo)</div>
+            <div class="text-muted">[p] Copyright Nhom 8</div>
+        </div>
+    </div>
+
+</body>
+</html>
